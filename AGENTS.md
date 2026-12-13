@@ -1,26 +1,5 @@
-# Pick Task Dispatcher: rules for every change in this repo
+# Pick Task Dispatcher: 
 
-Codex: read this whole file, `contract.json` (repo root) and the starter's README files before writing code.
-
-## Who has to understand this code
-A student will explain and change it live, without AI or notes. So:
-- Plain, direct code. Plain functions. No repository/factory/unit-of-work layers, no generics, no clever one-liners.
-- One obvious place for each rule. All numbers (lease, backoff, attempts, aging) are named constants in one file.
-- Short comments that say WHY, only where a reader would ask.
-- No new dependency unless truly needed. If you add one, say why.
-- Follow the starter's existing structure and style (copy the pattern of `api/app/example`).
-
-## Must not break
-- Ports: API 8080, web 3000. Prefix `/api/v1`.
-- `TEST_MODE` in docker-compose.yml, `/_test/reset`, `/_test/clock`.
-- The starter's response helpers and shapes. Errors: `{statusCode, message}` where message is a short code.
-- Paths, fields and status codes in `contract.json`. Do not rename or reshape anything.
-- Current time comes ONLY from `api/app/core/clock.py`. Never `datetime.now()`, `utcnow()`, SQL `NOW()`, `CURRENT_TIMESTAMP` or a database time default.
-- Set the canary value to `halawk` in `api/app/core/config.py`. Leave the healthz canary logic as the starter has it.
-- `docker compose up --build` must work from a clean clone.
-- Data survives a service restart. `/_test/reset` removes all data.
-
-## Task rules
 Statuses: QUEUED, CLAIMED, DONE, NEEDS_SUPERVISOR. Priorities: URGENT, NORMAL.
 
 Constants: LEASE = 60 s, RETRY_STEP = 30 s, MAX_ATTEMPTS = 4, AGING = 20 min.
